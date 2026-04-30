@@ -1,3 +1,54 @@
+@props(['id' => 'modal', 'title' => null])
+
+<div id="{{ $id }}" class="fixed inset-0 z-100 flex items-center justify-center px-4" aria-hidden="true" style="display:none;">
+    <div class="fixed inset-0 bg-black/40" data-modal-backdrop></div>
+
+    <div role="dialog" aria-modal="true" aria-labelledby="{{ $id }}-title" class="bg-white rounded-lg max-w-xl w-full mx-auto p-6 z-50 shadow-lg">
+        @if($title)
+            <h3 id="{{ $id }}-title" class="text-lg font-semibold text-text">{{ $title }}</h3>
+        @endif
+
+        <div class="mt-4">
+            {{ $slot }}
+        </div>
+
+        <div class="mt-6 flex justify-end">
+            <button type="button" data-modal-close class="text-sm text-text">Tutup</button>
+        </div>
+    </div>
+</div>
+
+@once
+    @push('scripts')
+    <script>
+        (function(){
+            function openModal(el){ el.style.display = 'flex'; el.setAttribute('aria-hidden','false'); el.querySelector('[data-modal-close]').focus(); }
+            function closeModal(el){ el.style.display = 'none'; el.setAttribute('aria-hidden','true'); }
+
+            document.addEventListener('click', function(e){
+                var open = e.target.closest('[data-modal-open]');
+                if(open){
+                    var id = open.getAttribute('data-modal-open');
+                    var modal = document.getElementById(id);
+                    if(modal) openModal(modal);
+                }
+
+                var close = e.target.closest('[data-modal-close]');
+                if(close){
+                    var modal = close.closest('[id]');
+                    if(modal) closeModal(modal);
+                }
+            });
+
+            document.addEventListener('keydown', function(e){
+                if(e.key === 'Escape'){
+                    document.querySelectorAll('[id]').forEach(function(m){ if(m.style.display !== 'none') closeModal(m); });
+                }
+            });
+        })();
+    </script>
+    @endpush
+@endonce
 @props(['id', 'maxWidth'])
 
 @php
