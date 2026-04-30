@@ -1,0 +1,307 @@
+{
+    "info": {
+        "_postman_id": "c4f4b2c1-3a2d-4d2a-8c84-0f9a6f4b6b01",
+        "name": "UTS WS Library API",
+        "description": "Collection untuk REST API perpustakaan dengan CRUD buku, peminjaman, pengguna, dan chatbot Groq.",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "Books",
+            "item": [
+                {
+                    "name": "List Books",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/books",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["api", "books"]
+                        }
+                    },
+                    "response": [
+                        {
+                            "name": "200 OK",
+                            "originalRequest": {
+                                "method": "GET",
+                                "url": {
+                                    "raw": "{{baseUrl}}/api/books"
+                                }
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "body": "{\n  \"success\": true,\n  \"data\": []\n}"
+                        }
+                    ]
+                },
+                {
+                    "name": "Create Book",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"title\": \"Laskar Pelangi\",\n  \"author\": \"Andrea Hirata\",\n  \"isbn\": \"9786022911029\",\n  \"category\": \"Fiksi\",\n  \"description\": \"Novel inspiratif tentang pendidikan.\",\n  \"published_year\": 2005,\n  \"stock\": 3\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/api/books",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["api", "books"]
+                        }
+                    },
+                    "response": [
+                        {
+                            "name": "201 Created",
+                            "status": "Created",
+                            "code": 201,
+                            "body": "{\n  \"success\": true,\n  \"message\": \"Buku berhasil ditambahkan.\",\n  \"data\": {\n    \"id\": 1,\n    \"title\": \"Laskar Pelangi\",\n    \"author\": \"Andrea Hirata\",\n    \"available_stock\": 3\n  }\n}"
+                        }
+                    ]
+                },
+                {
+                    "name": "Show Book",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/books/1",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["api", "books", "1"]
+                        }
+                    }
+                },
+                {
+                    "name": "Update Book",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"title\": \"Laskar Pelangi Edisi Baru\",\n  \"stock\": 4\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/api/books/1",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["api", "books", "1"]
+                        }
+                    }
+                },
+                {
+                    "name": "Delete Book",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/books/1",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["api", "books", "1"]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Loans",
+            "item": [
+                {
+                    "name": "List Loans",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/loans",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["api", "loans"]
+                        }
+                    }
+                },
+                {
+                    "name": "Create Loan",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"book_id\": 1,\n  \"user_id\": 1,\n  \"loaned_at\": \"2026-04-30\",\n  \"due_date\": \"2026-05-07\",\n  \"notes\": \"Dipinjam untuk tugas kuliah.\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/api/loans",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["api", "loans"]
+                        }
+                    }
+                },
+                {
+                    "name": "Show Loan",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/loans/1",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["api", "loans", "1"]
+                        }
+                    }
+                },
+                {
+                    "name": "Update Loan",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"status\": \"returned\",\n  \"returned_at\": \"2026-05-01\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/api/loans/1",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["api", "loans", "1"]
+                        }
+                    }
+                },
+                {
+                    "name": "Delete Loan",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/loans/1",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["api", "loans", "1"]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Users",
+            "item": [
+                {
+                    "name": "List Users",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/users",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["api", "users"]
+                        }
+                    }
+                },
+                {
+                    "name": "Create User",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"name\": \"Sinta Rahma\",\n  \"email\": \"sinta@example.com\",\n  \"password\": \"password123\",\n  \"password_confirmation\": \"password123\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/api/users",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["api", "users"]
+                        }
+                    }
+                },
+                {
+                    "name": "Show User",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/users/1",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["api", "users", "1"]
+                        }
+                    }
+                },
+                {
+                    "name": "Update User",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"name\": \"Sinta Rahmawati\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/api/users/1",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["api", "users", "1"]
+                        }
+                    }
+                },
+                {
+                    "name": "Delete User",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/users/1",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["api", "users", "1"]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Library Chat",
+            "item": [
+                {
+                    "name": "Chat Library Assistant",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"prompt\": \"Buku apa yang cocok untuk belajar pemrograman?\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/api/library/chat",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["api", "library", "chat"]
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}
