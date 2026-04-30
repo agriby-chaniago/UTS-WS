@@ -1,8 +1,11 @@
 <x-guest-layout>
-    <x-authentication-card>
-        <x-slot name="logo">
-            <x-authentication-card-logo />
-        </x-slot>
+        <x-authentication-card>
+            <x-slot name="logo">
+                <div class="space-y-2 text-center">
+                    <x-authentication-card-logo />
+                    <p class="text-sm text-text/70">Masukkan kode verifikasi untuk melanjutkan.</p>
+                </div>
+            </x-slot>
 
         <div x-data="{ recovery: false }">
             <div class="mb-4 text-sm text-gray-600" x-show="! recovery">
@@ -48,7 +51,7 @@
                         {{ __('Use an authentication code') }}
                     </button>
 
-                    <x-button class="ms-4">
+                    <x-button type="submit" class="ms-4">
                         {{ __('Log in') }}
                     </x-button>
                 </div>

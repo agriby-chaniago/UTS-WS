@@ -1,8 +1,11 @@
 <x-guest-layout>
-    <x-authentication-card>
-        <x-slot name="logo">
-            <x-authentication-card-logo />
-        </x-slot>
+        <x-authentication-card>
+            <x-slot name="logo">
+                <div class="space-y-2 text-center">
+                    <x-authentication-card-logo />
+                    <p class="text-sm text-text/70">Kami kirimkan tautan reset ke email Anda.</p>
+                </div>
+            </x-slot>
 
         <div class="mb-4 text-sm text-gray-600">
             {{ __('Forgot your password? No problem. Just let us know your email address and we will email you a password reset link that will allow you to choose a new one.') }}
@@ -25,7 +28,7 @@
             </div>
 
             <div class="flex items-center justify-end mt-4">
-                <x-button>
+                <x-button type="submit">
                     {{ __('Email Password Reset Link') }}
                 </x-button>
             </div>

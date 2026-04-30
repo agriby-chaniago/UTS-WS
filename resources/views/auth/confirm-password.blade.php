@@ -1,8 +1,11 @@
 <x-guest-layout>
-    <x-authentication-card>
-        <x-slot name="logo">
-            <x-authentication-card-logo />
-        </x-slot>
+        <x-authentication-card>
+            <x-slot name="logo">
+                <div class="space-y-2 text-center">
+                    <x-authentication-card-logo />
+                    <p class="text-sm text-text/70">Konfirmasi dulu sebelum lanjut.</p>
+                </div>
+            </x-slot>
 
         <div class="mb-4 text-sm text-gray-600">
             {{ __('This is a secure area of the application. Please confirm your password before continuing.') }}
@@ -19,7 +22,7 @@
             </div>
 
             <div class="flex justify-end mt-4">
-                <x-button class="ms-4">
+                <x-button type="submit" class="ms-4">
                     {{ __('Confirm') }}
                 </x-button>
             </div>

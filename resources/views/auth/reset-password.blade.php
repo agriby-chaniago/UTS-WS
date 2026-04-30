@@ -1,8 +1,11 @@
 <x-guest-layout>
-    <x-authentication-card>
-        <x-slot name="logo">
-            <x-authentication-card-logo />
-        </x-slot>
+        <x-authentication-card>
+            <x-slot name="logo">
+                <div class="space-y-2 text-center">
+                    <x-authentication-card-logo />
+                    <p class="text-sm text-text/70">Masukkan kata sandi baru Anda.</p>
+                </div>
+            </x-slot>
 
         <x-validation-errors class="mb-4" />
 
@@ -27,7 +30,7 @@
             </div>
 
             <div class="flex items-center justify-end mt-4">
-                <x-button>
+                <x-button type="submit">
                     {{ __('Reset Password') }}
                 </x-button>
             </div>

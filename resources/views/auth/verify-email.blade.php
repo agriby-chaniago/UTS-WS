@@ -1,8 +1,11 @@
 <x-guest-layout>
-    <x-authentication-card>
-        <x-slot name="logo">
-            <x-authentication-card-logo />
-        </x-slot>
+        <x-authentication-card>
+            <x-slot name="logo">
+                <div class="space-y-2 text-center">
+                    <x-authentication-card-logo />
+                    <p class="text-sm text-text/70">Cek email untuk melanjutkan verifikasi.</p>
+                </div>
+            </x-slot>
 
         <div class="mb-4 text-sm text-gray-600">
             {{ __('Before continuing, could you verify your email address by clicking on the link we just emailed to you? If you didn\'t receive the email, we will gladly send you another.') }}

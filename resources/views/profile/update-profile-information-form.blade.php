@@ -38,14 +38,14 @@
                     </span>
                 </div>
 
-                <x-secondary-button class="mt-2 me-2" type="button" x-on:click.prevent="$refs.photo.click()">
-                    {{ __('Select A New Photo') }}
-                </x-secondary-button>
+                <x-button variant="secondary" class="mt-2 me-2" type="button" x-on:click.prevent="$refs.photo.click()">
+                    {{ __("Select A Photo") }}
+                </x-button>
 
                 @if ($this->user->profile_photo_path)
-                    <x-secondary-button type="button" class="mt-2" wire:click="deleteProfilePhoto">
-                        {{ __('Remove Photo') }}
-                    </x-secondary-button>
+                    <x-button variant="secondary" type="button" class="mt-2" wire:click="deleteProfilePhoto">
+                        {{ __("Delete Photo") }}
+                    </x-button>
                 @endif
 
                 <x-input-error for="photo" class="mt-2" />
@@ -69,7 +69,7 @@
                 <p class="text-sm mt-2">
                     {{ __('Your email address is unverified.') }}
 
-                    <button type="button" class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" wire:click.prevent="sendEmailVerification">
+                    <button type="button" class="underline text-sm text-text/70 hover:text-text rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-accent" wire:click.prevent="sendEmailVerification">
                         {{ __('Click here to re-send the verification email.') }}
                     </button>
                 </p>

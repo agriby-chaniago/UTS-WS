@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Controllers\Admin\LoanManagementController;
+use App\Http\Controllers\Admin\UserManagementController;
+use App\Http\Controllers\CollectionsController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -16,6 +19,18 @@ Route::middleware([
     })->name('dashboard');
 
     Route::view('/chat', 'chat')->name('chat');
-    Route::view('/collections', 'collections.index')->name('collections.index');
-    Route::view('/collections/create', 'collections.create')->name('collections.create');
+
+    Route::resource('books', CollectionsController::class)->parameters([
+        'books' => 'book',
+    ]);
+
+    Route::redirect('/collections', '/books');
+    Route::redirect('/collections/create', '/books/create');
+    Route::redirect('/collections/{book}/edit', '/books/{book}/edit');
+    Route::redirect('/collections/{book}', '/books/{book}');
+
+    Route::prefix('admin')->name('admin.')->group(function () {
+        Route::resource('loans', LoanManagementController::class);
+        Route::resource('users', UserManagementController::class);
+    });
 });

@@ -1,8 +1,11 @@
 <x-guest-layout>
-    <x-authentication-card>
-        <x-slot name="logo">
-            <x-authentication-card-logo />
-        </x-slot>
+        <x-authentication-card>
+            <x-slot name="logo">
+                <div class="space-y-2 text-center">
+                    <x-authentication-card-logo />
+                    <p class="text-sm text-text/70">Buat akun untuk mengakses ruang perpustakaan.</p>
+                </div>
+            </x-slot>
 
         <x-validation-errors class="mb-4" />
 
@@ -51,7 +54,7 @@
                     {{ __('Already registered?') }}
                 </a>
 
-                <x-button class="ms-4">
+                <x-button type="submit" class="ms-4">
                     {{ __('Register') }}
                 </x-button>
             </div>

@@ -18,7 +18,7 @@
         @livewireStyles
     </head>
     <body>
-        <div class="font-sans text-gray-900 antialiased">
+        <div class="font-sans text-text antialiased bg-background min-h-screen">
             {{ $slot }}
         </div>
 
